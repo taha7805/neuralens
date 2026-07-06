@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neuralens-ui
+  namespace: neuralens
+  labels:
+    app: neuralens-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: neuralens-ui
+  template:
+    metadata:
+      labels:
+        app: neuralens-ui
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: streamlit
+          image: DOCKERHUB_USER/neuralens:1.2.2
+          command:
+            - streamlit
+            - run
+            - app/streamlit_app.py
+            - --server.port=8501
+            - --server.address=0.0.0.0
+            - --server.headless=true
+          ports:
+            - containerPort: 8501
+              name: http
+          envFrom:
+            - configMapRef:
+                name: neuralens-config
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "2Gi"
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          volumeMounts:
+            - name: models
+              mountPath: /app/models
+              readOnly: true
+            - name: assets
+              mountPath: /app/assets
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: neuralens-models-pvc
+        - name: assets
+          persistentVolumeClaim:
+            claimName: neuralens-assets-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: neuralens-ui-svc
+  namespace: neuralens
+spec:
+  selector:
+    app: neuralens-ui
+  ports:
+    - port: 8501
+      targetPort: 8501
+  type: ClusterIP

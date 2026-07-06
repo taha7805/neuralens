@@ -1,0 +1,73 @@
+# ── Python ──────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+pip-wheel-metadata/
+*.manifest
+*.spec
+
+# ── Environments ────────────────────────────────
+.env
+.venv
+env/
+venv/
+ENV/
+.env.local
+.env.*.local
+
+# ── Models & large binaries ─────────────────────
+models/*.pt
+models/*.onnx
+models/*.weights
+models/*.pb
+models/*.tflite
+*.h5
+
+# ── Logs ────────────────────────────────────────
+logs/
+*.log
+
+# ── IDE ─────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Jupyter ─────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Testing ─────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── Docker ──────────────────────────────────────
+.dockerignore
+
+# ── Assets (keep folders, ignore uploaded content)
+assets/demo/*.mp4
+# Screenshots and demo.gif are intentionally committed — README needs them on GitHub
+
+assets/faces/*.jpg
+assets/faces/*.jpeg
+assets/faces/*.png
+
+# ── Face database cache (contains biometric encodings — never commit) ─────────
+assets/faces/*.pkl
+*.pkl

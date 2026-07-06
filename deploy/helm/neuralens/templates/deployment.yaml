@@ -1,0 +1,122 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "neuralens.fullname" . }}-api
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "neuralens.labels" . | nindent 4 }}
+    app: {{ include "neuralens.fullname" . }}-api
+spec:
+  replicas: {{ .Values.replicaCount.api }}
+  selector:
+    matchLabels:
+      app: {{ include "neuralens.fullname" . }}-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        {{- include "neuralens.labels" . | nindent 8 }}
+        app: {{ include "neuralens.fullname" . }}-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["uvicorn", "api.main:app", "--host", "0.0.0.0",
+                    "--port", "8000", "--workers", "{{ .Values.config.apiWorkers }}"]
+          ports:
+            - containerPort: 8000
+          env:
+            - name: PYTHONUNBUFFERED
+              value: {{ .Values.config.pythonUnbuffered | quote }}
+          resources:
+            {{- toYaml .Values.resources.api | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          volumeMounts:
+            - name: models
+              mountPath: /app/models
+              readOnly: true
+            - name: assets
+              mountPath: /app/assets
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ include "neuralens.fullname" . }}-models-pvc
+        - name: assets
+          persistentVolumeClaim:
+            claimName: {{ include "neuralens.fullname" . }}-assets-pvc
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "neuralens.fullname" . }}-ui
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "neuralens.labels" . | nindent 4 }}
+    app: {{ include "neuralens.fullname" . }}-ui
+spec:
+  replicas: {{ .Values.replicaCount.ui }}
+  selector:
+    matchLabels:
+      app: {{ include "neuralens.fullname" . }}-ui
+  template:
+    metadata:
+      labels:
+        {{- include "neuralens.labels" . | nindent 8 }}
+        app: {{ include "neuralens.fullname" . }}-ui
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: streamlit
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["streamlit", "run", "app/streamlit_app.py",
+                    "--server.port=8501", "--server.address=0.0.0.0",
+                    "--server.headless=true"]
+          ports:
+            - containerPort: 8501
+          resources:
+            {{- toYaml .Values.resources.ui | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          volumeMounts:
+            - name: models
+              mountPath: /app/models
+              readOnly: true
+            - name: assets
+              mountPath: /app/assets
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: {{ include "neuralens.fullname" . }}-models-pvc
+        - name: assets
+          persistentVolumeClaim:
+            claimName: {{ include "neuralens.fullname" . }}-assets-pvc

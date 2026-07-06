@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: neuralens-config
+  namespace: neuralens
+data:
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  API_HOST: "0.0.0.0"
+  API_PORT: "8000"
+  UI_PORT: "8501"

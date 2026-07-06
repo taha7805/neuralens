@@ -1,0 +1,46 @@
+app:
+  name: "NeuraLens"
+  version: "1.0.0"
+  debug: false
+  host: "0.0.0.0"
+  port: 8000
+
+paths:
+  models_dir: "models"
+  assets_dir: "assets"
+  faces_dir: "assets/faces"
+  screenshots_dir: "assets/screenshots"
+  logs_dir: "logs"
+
+yolo:
+  model_path: "models/yolov8n.pt"
+  confidence_threshold: 0.5        # detection page default
+  tracker_confidence: 0.25          # tracker page default (lower = more objects)
+  iou_threshold: 0.45
+  max_det: 300
+  device: "cpu"
+
+face:
+  tolerance: 0.5
+  model: "hog"
+  upsample: 1
+  unknown_label: "Unknown"
+
+ocr:
+  languages: ["fa", "en"]
+  gpu: false
+  paragraph: true
+
+plate:
+  languages: ["fa", "en"]
+  confidence_threshold: 0.6
+
+api:
+  max_image_size: 10485760
+  allowed_extensions: ["jpg", "jpeg", "png", "bmp", "webp"]
+  cors_origins: ["*"]
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+  file: "logs/vision_ai.log"

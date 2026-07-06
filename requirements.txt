@@ -1,0 +1,38 @@
+# NeuraLens — Runtime dependencies
+# Install: pip install -r requirements.txt
+#
+# For development tools (pytest, ruff):  pip install -r requirements-dev.txt
+# For model training:                    pip install -r requirements-training.txt
+
+# ── Core ──────────────────────────────────────────────────────────────────────
+numpy>=1.24.0
+opencv-python>=4.8.0
+Pillow>=10.0.0
+PyYAML>=6.0
+
+# ── Detection ─────────────────────────────────────────────────────────────────
+ultralytics>=8.0.0            # YOLOv8 + YOLO-World + Open Images V7
+
+# ── Face Recognition ──────────────────────────────────────────────────────────
+# Windows users: pip install cmake dlib face-recognition (needs VS Build Tools)
+face-recognition>=1.3.0
+dlib>=19.24.0
+
+# ── OCR ───────────────────────────────────────────────────────────────────────
+easyocr>=1.7.0
+
+# ── API ───────────────────────────────────────────────────────────────────────
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# ── UI ────────────────────────────────────────────────────────────────────────
+streamlit>=1.28.0
+streamlit-webrtc>=0.45.0,<0.50.0    # video_frame_callback API (>= 0.44)
+av>=10.0.0,<13.0.0                   # PyAV — WebRTC frame decoding
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+requests>=2.31.0
+httpx>=0.25.0
+aiofiles>=23.2.1

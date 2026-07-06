@@ -1,0 +1,25 @@
+# Normalize line endings for all text files
+* text=auto
+
+# Python files always LF
+*.py text eol=lf
+
+# Config / markup
+*.yaml text eol=lf
+*.yml  text eol=lf
+*.toml text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css  text eol=lf
+
+# Binaries — no conversion
+*.pt    binary
+*.pkl   binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.gif   binary
+*.webp  binary
+*.mp4   binary

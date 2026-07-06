@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: neuralens
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - pvc.yaml
+  - api-deployment.yaml
+  - ui-deployment.yaml
+  - ingress.yaml
+
+images:
+  - name: DOCKERHUB_USER/neuralens
+    newTag: "1.0.0"
+
+commonLabels:
+  app.kubernetes.io/name: neuralens
+  app.kubernetes.io/version: "1.0.0"
+  app.kubernetes.io/managed-by: kustomize

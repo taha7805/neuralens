@@ -1,0 +1,9 @@
+# NeuraLens — Model training dependencies
+# Install: pip install -r requirements-training.txt
+# (GPU strongly recommended — see training/README.md)
+
+torch>=2.0.0
+torchvision>=0.15.0
+facenet-pytorch>=2.5.3    # face embedding fine-tuning
+oidv4-tool>=1.0.0         # Open Images V7 dataset download
+trdg>=1.8.0               # synthetic Persian text generation

@@ -1,0 +1,36 @@
+# Persistent Volume Claims — models, faces, logs
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: neuralens-models-pvc
+  namespace: neuralens
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: standard
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: neuralens-assets-pvc
+  namespace: neuralens
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: standard
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: neuralens-logs-pvc
+  namespace: neuralens
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: standard

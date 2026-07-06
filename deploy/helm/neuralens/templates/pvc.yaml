@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "neuralens.fullname" . }}-models-pvc
+  namespace: {{ .Release.Namespace }}
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: {{ .Values.storage.models.size }}
+  storageClassName: {{ .Values.storage.models.storageClass }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "neuralens.fullname" . }}-assets-pvc
+  namespace: {{ .Release.Namespace }}
+spec:
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: {{ .Values.storage.assets.size }}
+  storageClassName: {{ .Values.storage.assets.storageClass }}

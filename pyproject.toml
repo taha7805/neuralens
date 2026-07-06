@@ -1,0 +1,111 @@
+[build-system]
+requires      = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name        = "neuralens"
+version     = "1.2.2"
+description = "Unified Computer Vision Platform — YOLOv8 · Face Recognition · Persian OCR · License Plate OCR"
+readme      = "README.md"
+license     = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "NeuraLens Contributors" },
+]
+keywords = [
+    "computer-vision", "yolo", "face-recognition",
+    "ocr", "persian-ocr", "license-plate", "fastapi",
+    "streamlit", "deep-learning", "object-detection",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+    "Pillow>=10.0.0",
+    "PyYAML>=6.0",
+    "ultralytics>=8.0.0",
+    "face-recognition>=1.3.0",
+    "dlib>=19.24.0",
+    "easyocr>=1.7.0",
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "python-multipart>=0.0.6",
+    "streamlit>=1.28.0",
+    "streamlit-webrtc>=0.45.0,<0.50.0",
+    "av>=10.0.0,<13.0.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "httpx>=0.25.0",
+    "aiofiles>=23.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+]
+training = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "facenet-pytorch>=2.5.3",
+    "oidv4-tool>=1.0.0",
+    "trdg>=1.8.0",
+]
+
+[project.urls]
+Homepage      = "https://github.com/USERNAME/neuralens"
+Repository    = "https://github.com/USERNAME/neuralens"
+Issues        = "https://github.com/USERNAME/neuralens/issues"
+Documentation = "https://github.com/USERNAME/neuralens#readme"
+
+[project.scripts]
+neuralens     = "run:main"
+
+# ── Ruff ──────────────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length    = 100
+target-version = "py310"
+exclude        = [".git", "__pycache__", "*.egg-info", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E501",   # line too long
+    "E402",   # module-level import not at top (Streamlit pattern)
+    "F401",   # imported but unused (re-exports)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["F811"]
+
+# ── pytest ─────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths    = ["tests"]
+python_files = ["test_*.py"]
+python_classes  = ["Test*"]
+python_functions = ["test_*"]
+addopts      = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+]
+
+# ── coverage ───────────────────────────────────────────────────────────────────
+[tool.coverage.run]
+source = ["detection", "ocr", "utils", "api"]
+omit   = ["tests/*", "*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

@@ -1,0 +1,51 @@
+# NeuraLens — Custom Object Detection Dataset
+# ============================================
+# Classes that YOLOv8n (COCO-80) CANNOT detect but are common in real life.
+# You can add/remove classes based on your needs.
+
+path: ./training/custom_detector/dataset
+train: images/train
+val:   images/val
+
+# Number of classes
+nc: 37
+
+# Class names — common everyday objects NOT in COCO-80
+names:
+  0:  padlock
+  1:  key
+  2:  dice
+  3:  pill_pack
+  4:  film_reel
+  5:  binoculars
+  6:  money_bill
+  7:  money_roll
+  8:  bread_loaf
+  9:  newspaper
+  10: sponge
+  11: chocolate_bar
+  12: gift_box
+  13: tambourine
+  14: egg
+  15: dish_soap
+  16: radio_boombox
+  17: landline_phone
+  18: fax_machine
+  19: cleaning_bucket
+  20: boots
+  21: cables
+  22: card_reader
+  23: stamp
+  24: ruler
+  25: stapler
+  26: tape_roll
+  27: battery
+  28: lighter
+  29: wallet
+  30: watch
+  31: glasses
+  32: pen
+  33: eraser
+  34: coin
+  35: button
+  36: zipper

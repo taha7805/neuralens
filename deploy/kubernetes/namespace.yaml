@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: neuralens
+  labels:
+    app.kubernetes.io/name: neuralens
+    app.kubernetes.io/version: "1.0.0"

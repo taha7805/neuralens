@@ -1,0 +1,68 @@
+# NeuraLens Helm Values
+# Override with: helm install neuralens ./helm/neuralens -f my-values.yaml
+
+replicaCount:
+  api: 2
+  ui: 1
+
+image:
+  repository: DOCKERHUB_USER/neuralens
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  api:
+    type: ClusterIP
+    port: 8000
+  ui:
+    type: ClusterIP
+    port: 8501
+
+ingress:
+  enabled: true
+  className: nginx
+  tls: true
+  hosts:
+    ui: YOUR_DOMAIN
+    api: api.YOUR_DOMAIN
+
+resources:
+  api:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 2000m
+      memory: 4Gi
+  ui:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: 1000m
+      memory: 2Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+
+storage:
+  models:
+    size: 2Gi
+    storageClass: standard
+  assets:
+    size: 5Gi
+    storageClass: standard
+  logs:
+    size: 1Gi
+    storageClass: standard
+
+config:
+  pythonUnbuffered: "1"
+  apiWorkers: "2"
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

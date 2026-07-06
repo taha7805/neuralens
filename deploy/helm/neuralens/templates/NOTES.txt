@@ -1,0 +1,16 @@
+NeuraLens has been deployed!
+
+1. Get the application URLs:
+{{- if .Values.ingress.enabled }}
+   UI  : https://{{ .Values.ingress.hosts.ui }}
+   API : https://{{ .Values.ingress.hosts.api }}/docs
+{{- else }}
+   kubectl port-forward svc/{{ include "neuralens.fullname" . }}-api-svc 8000:8000 -n {{ .Release.Namespace }}
+   kubectl port-forward svc/{{ include "neuralens.fullname" . }}-ui-svc  8501:8501 -n {{ .Release.Namespace }}
+{{- end }}
+
+2. Check pod status:
+   kubectl get pods -n {{ .Release.Namespace }}
+
+3. View logs:
+   kubectl logs -l app=neuralens-api -n {{ .Release.Namespace }} -f

@@ -1,0 +1,87 @@
+version: "3.9"
+
+# ── NeuraLens Docker Compose ──────────────────────────────────────────────────
+# Usage:
+#   docker compose up                    → API + UI (production)
+#   docker compose --profile dev up      → API + UI + hot-reload
+#   docker compose up api                → API only
+#   docker compose up streamlit          → UI only
+
+x-common: &common
+  build:
+    context: .
+    target: runtime
+  env_file: .env
+  environment:
+    - PYTHONUNBUFFERED=1
+    - PYTHONDONTWRITEBYTECODE=1
+  restart: unless-stopped
+  networks:
+    - neuralens_network
+
+services:
+  # ── FastAPI Backend ──────────────────────────────────────────────────────────
+  api:
+    <<: *common
+    container_name: neuralens_api
+    command: >
+      uvicorn api.main:app
+      --host 0.0.0.0
+      --port 8000
+      --workers 2
+      --log-level info
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - ./assets:/app/assets
+      - neuralens_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ── Streamlit Dashboard ──────────────────────────────────────────────────────
+  streamlit:
+    <<: *common
+    container_name: neuralens_ui
+    command: >
+      streamlit run app/streamlit_app.py
+      --server.port 8501
+      --server.address 0.0.0.0
+      --server.headless true
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./models:/app/models:ro
+      - ./assets:/app/assets
+      - neuralens_logs:/app/logs
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # ── Dev override: hot-reload ─────────────────────────────────────────────────
+  api-dev:
+    <<: *common
+    container_name: neuralens_api_dev
+    profiles: ["dev"]
+    command: >
+      uvicorn api.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+      --log-level debug
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - neuralens_logs:/app/logs
+
+volumes:
+  neuralens_logs:
+
+networks:
+  neuralens_network:
+    driver: bridge
